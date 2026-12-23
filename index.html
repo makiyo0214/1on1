@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>Eric 1:1 職涯諮詢指南</title>
+<meta name="claude:search" content="Eric 1:1 職涯諮詢的互動式提問指南，用於 40 分鐘 Mentor 對談時放在電腦旁。包含 11 題可展開的提問卡、必問篩選、完成勾選、可編輯筆記、計時、研究背景與會後筆記匯出。外觀接近 Linear、Notion 的低飽和簡潔風格。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#F7F3EC; --surface:#FFFEFC; --surface2:#F3EDE4; --ink:#241F1C; --ink2:#5A514B; --muted:#857B72;
+  --line:#E0D7CC; --line2:#CFC4B7; --accent:#8A5C82; --accentSoft:#EBDDE8;
+  --go:#2E4A1F; --onGo:#FFFFFF; --bar:#5BA163;
+  --must:#9A5B1F; --mustBg:#F9E6D2; --ok:#3F7A45; --okBg:#E0EBD9;
+  --ca:#B26E4B; --cb:#5E8F5A; --cc:#8A5C82; --cd:#A68638;
+  --pub:#3F7A45; --pubBg:#E0EBD9; --ana:#6C5A96; --anaBg:#E9E2F3; --ver:#9A5B1F; --verBg:#F9E6D2; --kno:#6A6159; --knoBg:#EFE9E0;
+  --pSand:#EDE5D5; --pLilac:#EBDDE6; --pPeach:#F6E1D5; --pSage:#DEE8D7; --pLav:#E6E0F1;
+  --t1:#F6DFD3; --t2:#DCE8D6; --t3:#EAD9E6; --t4:#E4DDF0;
+  --side:#2A2725; --sideInk:#EDE7E0; --sideMuted:#A0968C; --sideAcc:#D9B8D4; --rail:#F3EEE5;
+  --font:"DM Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --dock:92px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1816; --surface:#262220; --surface2:#2F2A27; --ink:#F1ECE6; --ink2:#C6BCB2; --muted:#9A9087;
+    --line:#3A3430; --line2:#4A433D; --accent:#D9A9CE; --accentSoft:#3B2C38;
+    --go:#8FCB80; --onGo:#13200E; --bar:#7DBB74;
+    --must:#EDB87A; --mustBg:#3A2D1E; --ok:#8FCB80; --okBg:#24301F;
+    --ca:#E3A27F; --cb:#94C48E; --cc:#D9A9CE; --cd:#D8BC7C;
+    --pub:#8FCB80; --pubBg:#24301F; --ana:#BBA8E6; --anaBg:#2C2640; --ver:#EDB87A; --verBg:#3A2D1E; --kno:#B3A99F; --knoBg:#332E2A;
+    --pSand:#2A2622; --pLilac:#30252E; --pPeach:#33271F; --pSage:#222A21; --pLav:#29253A;
+    --t1:#3A2B25; --t2:#28332A; --t3:#392A36; --t4:#2F2A42;
+    --side:#0F0D0C; --sideInk:#EDE7E0; --sideMuted:#8F867D; --sideAcc:#D9A9CE; --rail:#201C1A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1816; --surface:#262220; --surface2:#2F2A27; --ink:#F1ECE6; --ink2:#C6BCB2; --muted:#9A9087;
+  --line:#3A3430; --line2:#4A433D; --accent:#D9A9CE; --accentSoft:#3B2C38;
+  --go:#8FCB80; --onGo:#13200E; --bar:#7DBB74;
+  --must:#EDB87A; --mustBg:#3A2D1E; --ok:#8FCB80; --okBg:#24301F;
+  --ca:#E3A27F; --cb:#94C48E; --cc:#D9A9CE; --cd:#D8BC7C;
+  --pub:#8FCB80; --pubBg:#24301F; --ana:#BBA8E6; --anaBg:#2C2640; --ver:#EDB87A; --verBg:#3A2D1E; --kno:#B3A99F; --knoBg:#332E2A;
+  --pSand:#2A2622; --pLilac:#30252E; --pPeach:#33271F; --pSage:#222A21; --pLav:#29253A;
+  --t1:#3A2B25; --t2:#28332A; --t3:#392A36; --t4:#2F2A42;
+  --side:#0F0D0C; --sideInk:#EDE7E0; --sideMuted:#8F867D; --sideAcc:#D9A9CE; --rail:#201C1A;
+}
+html{scroll-padding-top:calc(var(--dock) + env(safe-area-inset-top,0px) + 8px);scroll-behavior:smooth;height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+a{color:var(--accent)}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+
+.app{display:grid;grid-template-columns:232px minmax(0,1fr) 304px;max-width:1500px;margin:0 auto}
+.side{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));height:calc(100vh - 24px - env(safe-area-inset-top,0px));align-self:start;margin:12px 0 12px 12px;border-radius:22px;background:var(--side);color:var(--sideInk);padding:24px 14px 18px;display:flex;flex-direction:column;gap:20px;overflow:auto}
+.brand{padding:0 10px}
+.brand small{display:block;font-size:11.5px;letter-spacing:.16em;font-weight:600;color:var(--sideMuted)}
+.brand b{display:block;font-size:24px;line-height:1.25;font-weight:700;margin-top:2px}
+#snav{display:flex;flex-direction:column;gap:2px}
+#snav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-left:2px solid transparent;text-decoration:none;color:var(--sideInk);font-size:14.5px;border-radius:0 8px 8px 0}
+#snav a i{font-style:normal;font-size:12px;color:var(--sideMuted);width:18px;font-variant-numeric:tabular-nums}
+#snav a:hover{background:rgba(255,255,255,.06)}
+#snav a.on{border-left-color:var(--sideAcc);color:var(--sideAcc);font-weight:600}
+#snav a.on i{color:var(--sideAcc)}
+.side .sideblock{margin-top:auto;background:rgba(255,255,255,.07);border-radius:14px;padding:14px}
+.sideblock h4{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--sideMuted);margin-bottom:10px}
+.bar{height:8px;border-radius:99px;background:rgba(127,115,105,.22);overflow:hidden}
+.side .bar{background:rgba(255,255,255,.14)}
+.bar>i{display:block;height:100%;background:var(--bar);border-radius:99px;transition:width .25s}
+.prog-line{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.prog-line b{font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+
+main{padding:0 28px 80px;min-width:0}
+.hero{padding:30px 0 20px}
+.datepill{display:inline-flex;align-items:center;border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:4px 14px;font-size:13.5px;color:var(--ink2);margin-bottom:14px}
+.hero h1{font-size:44px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin-top:10px;font-size:15.5px;color:var(--ink2)}
+.topdock{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);padding:10px 0 12px}
+.mnav{display:none;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.mnav::-webkit-scrollbar{display:none}
+.mnav a{flex:none;font-size:13px;padding:5px 12px;border:1px solid var(--line2);border-radius:99px;text-decoration:none;color:var(--ink2);background:var(--surface)}
+.mnav a.on{background:var(--go);color:var(--onGo);border-color:transparent;font-weight:600}
+.now{display:flex;align-items:center;gap:14px;background:var(--t1);border:1px solid var(--line2);border-radius:20px;padding:12px 16px}
+.now .qn{flex:none;min-width:42px;height:42px;padding:0 8px;border-radius:99px;background:var(--side);color:var(--sideInk);display:grid;place-items:center;font-weight:700;font-size:14.5px}
+.now .nt{min-width:0;flex:1}
+.now .nl{font-size:12.5px;color:var(--ink2);line-height:1.4}
+.now .nq{font-size:15.5px;font-weight:700;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.now .acts{display:flex;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.now .mini{display:none;flex:none;align-items:center;gap:8px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:7px 15px;font-size:13.5px;font-weight:500;line-height:1.3;color:var(--ink);transition:background .12s,border-color .12s}
+.btn:hover{background:var(--surface2)}
+.btn.pri{background:var(--go);border-color:var(--go);color:var(--onGo);font-weight:700}
+.btn.pri:hover{filter:brightness(1.12);background:var(--go)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{background:rgba(127,115,105,.14)}
+.btn.sm{padding:4px 11px;font-size:12.5px}
+.btn svg{width:14px;height:14px;flex:none}
+.btn[aria-pressed="true"]{background:var(--side);border-color:var(--side);color:var(--sideInk);font-weight:600}
+
+section{margin-top:16px;padding:24px;border-radius:24px;border:1px solid var(--line)}
+#overview{background:var(--pSand)} #why{background:var(--pPeach)} #opening{background:var(--pSage)} #qa{background:var(--pLilac)}
+#research{background:var(--pSand)} #canvas{background:var(--pLav)} #takeaways{background:var(--pPeach)}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sh h2{font-size:25px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.sh p{font-size:14px;color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.tile{border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
+.tile.t1{background:var(--t1)} .tile.t2{background:var(--t2)} .tile.t3{background:var(--t3)} .tile.t4{background:var(--t4)}
+.tile .l{font-size:12px;letter-spacing:.1em;font-weight:700;color:var(--ink2)}
+.tile .n{font-size:32px;font-weight:700;line-height:1.15;margin:6px 0 2px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tile .s{font-size:13.5px;color:var(--ink2)}
+.goal h3{font-size:14.5px;font-weight:700;line-height:1.5;margin-bottom:10px}
+.goal .qs{display:flex;gap:6px;flex-wrap:wrap}
+.qlink{border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:1px 10px;font-size:12.5px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.qlink:hover{background:var(--accentSoft);color:var(--accent);border-color:transparent}
+.qlink.done{background:var(--okBg);color:var(--ok);border-color:transparent;text-decoration:line-through}
+
+.tl{display:flex;gap:6px;margin:6px 0 10px}
+.seg{flex:var(--w) 1 0;min-width:0;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:10px 12px;position:relative;transition:border-color .2s,background .2s;overflow:hidden}
+.seg .mn{font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.seg .nm{font-size:13px;line-height:1.45;margin:2px 0 8px;color:var(--ink)}
+.seg .qs{display:flex;gap:4px;flex-wrap:wrap}
+.seg.on{border-color:var(--go);background:var(--okBg)}
+.seg.past{opacity:.6}
+.seg .fill{position:absolute;left:0;bottom:0;height:4px;background:var(--bar);width:0}
+.sub{font-size:14px;font-weight:700;margin:20px 0 10px}
+.qa-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.qa-quick button{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);border-left:3px solid var(--line2);background:var(--surface);border-radius:12px;padding:9px 12px}
+.qa-quick button:hover{border-left-color:var(--accent)}
+.qa-quick .n{flex:none;font-weight:700;font-size:13px;color:var(--accent);width:28px;font-variant-numeric:tabular-nums}
+.qa-quick .t{font-size:13.5px;line-height:1.5}
+.qa-quick button.done{opacity:.5}
+.qa-quick button.done .t{text-decoration:line-through}
+
+.career{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin:4px 0 18px}
+.career::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;border-top:2px dashed var(--line2)}
+.node{position:relative;padding:0 8px;text-align:center}
+.node .dot{width:28px;height:28px;border-radius:50%;background:var(--side);color:var(--sideInk);margin:0 auto 8px;display:grid;place-items:center;font-size:12px;font-weight:700;position:relative;z-index:1}
+.node b{display:block;font-size:15px}
+.node input{width:100%;margin-top:6px;border:1px dashed var(--line2);background:transparent;border-radius:99px;padding:4px 10px;font:inherit;font-size:12.5px;color:var(--ink);text-align:center}
+.node input::placeholder{color:var(--muted)}
+.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.topic{display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;font-size:14px}
+.pills{display:flex;gap:4px;flex:none}
+.pill{font-size:11.5px;padding:1px 9px;border-radius:99px;background:var(--knoBg);color:var(--kno);font-weight:600;white-space:nowrap}
+.pill.lz{background:var(--t2);color:var(--ok)}
+.pill.tt{background:var(--t4);color:var(--ana)}
+.note-s{font-size:12.5px;color:var(--ink2);margin-top:10px;line-height:1.6;opacity:.9}
+
+.opp h3{font-size:17px;font-weight:700;line-height:1.4}
+.opp .role{font-size:14px;color:var(--ink2);margin:2px 0 12px}
+.opp dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.opp dt{color:var(--muted)}
+.opp dd{margin:0}
+.badge{display:inline-flex;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px}
+.badge.ok{background:var(--okBg);color:var(--ok)}
+.badge.go{background:var(--verBg);color:var(--ver)}
+.script{margin-top:12px}
+.script .sum{font-size:14.5px;color:var(--ink);line-height:1.75}
+.script textarea{width:100%;min-height:340px;margin-top:10px}
+textarea{width:100%;font:inherit;font-size:14.5px;line-height:1.7;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;resize:vertical;min-height:96px}
+textarea::placeholder{color:var(--muted)}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.seg-ctl{display:inline-flex;border:1px solid var(--line2);border-radius:99px;overflow:hidden;background:var(--surface);padding:2px}
+.seg-ctl button{border:0;background:transparent;padding:5px 13px;font-size:13px;color:var(--ink2);border-radius:99px}
+.seg-ctl button[aria-pressed="true"]{background:var(--side);color:var(--sideInk);font-weight:600}
+.qlist{display:flex;flex-direction:column;gap:10px}
+.q{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px}
+.q[data-cat="A"]{--c:var(--ca)} .q[data-cat="B"]{--c:var(--cb)} .q[data-cat="C"]{--c:var(--cc)} .q[data-cat="D"]{--c:var(--cd)}
+.q.is-next{border-color:var(--go);border-left-color:var(--c);box-shadow:0 0 0 1px var(--go)}
+.q.done{background:var(--surface2)}
+.q.done .qcore{color:var(--muted);text-decoration:line-through}
+.qh{display:flex;gap:12px;align-items:flex-start;padding:14px 16px 14px 14px;cursor:pointer}
+.qh:hover .qcore{color:var(--accent)}
+.qnum{flex:none;font-weight:700;font-size:13.5px;color:var(--c);width:32px;padding-top:2px;font-variant-numeric:tabular-nums}
+.qmain{flex:1;min-width:0}
+.qtags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.cat{font-size:12.5px;color:var(--c);font-weight:600}
+.prio{border:0;font-size:12px;font-weight:700;border-radius:99px;padding:1px 10px}
+.prio.must{background:var(--mustBg);color:var(--must)}
+.prio.opt{background:var(--knoBg);color:var(--kno)}
+.hasnote{width:7px;height:7px;border-radius:50%;background:var(--accent);display:none}
+.q.has-note .hasnote{display:inline-block}
+.qcore{font-size:15.5px;font-weight:600;line-height:1.55}
+.qside{display:flex;gap:8px;align-items:center;flex:none}
+.chk{width:24px;height:24px;border-radius:8px;border:1.5px solid var(--line2);background:var(--surface);display:grid;place-items:center;padding:0;color:var(--onGo)}
+.chk svg{width:14px;height:14px;opacity:0}
+.q.done .chk{background:var(--go);border-color:var(--go)}
+.q.done .chk svg{opacity:1}
+.chev{width:18px;height:18px;color:var(--muted);transition:transform .15s}
+.q.open .chev{transform:rotate(180deg)}
+.qb{display:none;padding:0 18px 18px 58px}
+.q.open .qb{display:block}
+.blk{margin-top:14px}
+.blk h4{font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.say{background:var(--surface2);border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.8;color:var(--ink)}
+.blk ul{display:flex;flex-direction:column;gap:5px}
+.blk li{position:relative;padding-left:16px;font-size:14px;line-height:1.65;color:var(--ink2)}
+.blk li::before{content:"";position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.take{border-left:3px solid var(--c);padding-left:12px;font-size:14px;color:var(--ink2)}
+.empty{padding:28px;text-align:center;color:var(--ink2);border:1px dashed var(--line2);border-radius:16px;font-size:14px}
+
+details.acc{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:8px}
+details.acc>summary{list-style:none;cursor:pointer;padding:13px 18px;font-weight:600;font-size:14.5px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .15s;flex:none;margin-right:4px}
+details.acc[open]>summary::after{transform:rotate(-135deg)}
+.acc-b{padding:2px 18px 18px;font-size:14px;color:var(--ink2)}
+.acc-b p+p{margin-top:8px}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tg{display:inline-flex;font-size:11.5px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.tg.pub{background:var(--pubBg);color:var(--pub)} .tg.ana{background:var(--anaBg);color:var(--ana)} .tg.ver{background:var(--verBg);color:var(--ver)} .tg.kno{background:var(--knoBg);color:var(--kno)}
+.mx-wrap{overflow-x:auto;margin-top:8px}
+table.mx{border-collapse:separate;border-spacing:0;width:100%;min-width:560px;font-size:13.5px}
+.mx th,.mx td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+.mx th{font-weight:700;color:var(--ink2);background:var(--surface2);font-size:13px}
+.mx th:first-child{border-radius:10px 0 0 0;width:92px}
+.mx th:last-child{border-radius:0 10px 0 0}
+.mx td:first-child{font-weight:600;color:var(--ink2)}
+.mx td .tg{margin-bottom:3px}
+.flow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:10px 0}
+.flow .st{flex:1;min-width:120px;border:1px solid var(--line2);background:var(--surface2);border-radius:12px;padding:8px 12px;font-size:13px;line-height:1.5;position:relative}
+.flow .st+.st::before{content:"";position:absolute;left:-8px;top:50%;width:7px;height:7px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:translateY(-50%) rotate(45deg)}
+.flow .st.hl{border-color:var(--go);background:var(--okBg)}
+.src{font-size:12.5px;color:var(--muted);margin-top:8px}
+.src a{margin-right:10px}
+
+.canvas{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:14px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:10px}
+.col h3{font-size:14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.col .card{flex:1}
+.facts li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.facts li:last-child{border-bottom:0}
+.bn{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.bn button{border:1px solid var(--line2);background:var(--surface);border-radius:99px;padding:3px 13px;font-size:13px;color:var(--ink2)}
+.bn button[aria-pressed="true"]{background:var(--side);border-color:var(--side);color:var(--sideInk);font-weight:600}
+.ask{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.6}
+.ask:last-child{border-bottom:0}
+.ask.cov{color:var(--muted)}
+.ask.cov span{text-decoration:line-through}
+.ask .chk{margin-top:1px;flex:none}
+.ask.cov .chk{background:var(--go);border-color:var(--go)}
+.ask.cov .chk svg{opacity:1}
+.cn{margin-top:14px}
+
+.tk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tk .card{padding:14px 16px}
+.tk h3{font-size:14px;font-weight:700;margin-bottom:8px}
+.tk textarea{min-height:88px}
+.tkbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.foot{margin-top:28px;font-size:12.5px;color:var(--muted);padding:0 6px}
+
+.rail{background:var(--rail);border-left:1px solid var(--line)}
+.rail-in{position:sticky;top:env(safe-area-inset-top,0px);max-height:calc(100vh - env(safe-area-inset-top,0px));overflow:auto;padding:22px 16px;display:flex;flex-direction:column;gap:14px}
+.rcard{background:var(--surface);border:1px solid var(--line2);border-radius:20px;padding:16px}
+.rcard h4{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--muted);margin-bottom:6px}
+.tm{font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2}
+.tm small{font-size:13px;color:var(--muted);font-weight:500}
+.phase-now{font-size:13.5px;color:var(--ink2);min-height:24px;margin:2px 0 10px}
+.rpanel{background:var(--pLilac);border:1px solid var(--line);border-radius:20px;padding:16px 14px}
+.rpanel h3{font-size:19px;font-weight:700;line-height:1.3}
+.rpanel .rs{font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--ink2);margin:2px 0 12px}
+#rline{position:relative}
+#rline::before{content:"";position:absolute;left:51px;top:6px;bottom:14px;border-left:1.5px dashed var(--line2)}
+.rrow{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:12px;position:relative;padding-bottom:10px}
+.rt{font-size:12.5px;color:var(--muted);text-align:right;padding-top:11px;font-variant-numeric:tabular-nums}
+.rbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-width:0}
+.rbox b{font-size:13.5px;display:block;line-height:1.4;margin-bottom:6px}
+.rbox .qs{display:flex;gap:4px;flex-wrap:wrap}
+.rrow.past .rbox{opacity:.55}
+.rrow.now .rbox{border-color:var(--go);box-shadow:0 0 0 1px var(--go)}
+.mk{display:none;grid-column:1/-1;align-items:center;gap:8px;font-size:12px;font-weight:700;margin:-2px 0 8px;color:var(--ink)}
+.rrow.now .mk{display:flex}
+.mk::after{content:"";flex:1;border-top:1.5px dashed var(--ink2)}
+
+.overlay{position:fixed;inset:0;background:rgba(20,14,10,.55);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:var(--surface);border:1px solid var(--line2);border-radius:22px;width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column;padding:20px}
+.modal h3{font-size:18px;margin-bottom:4px}
+.modal p{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.modal textarea{flex:1;min-height:320px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--side);color:var(--sideInk);padding:8px 18px;border-radius:99px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:90}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1280px){
+  .app{grid-template-columns:232px minmax(0,1fr)}
+  .rail{display:none}
+  .now .mini{display:flex}
+}
+@media (max-width:1000px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  main{padding:0 14px 80px}
+  .mnav{display:flex}
+  .canvas{grid-template-columns:1fr}
+  .hero h1{font-size:36px}
+}
+@media (max-width:720px){
+  .grid3,.grid2,.tk,.topics,.qa-quick{grid-template-columns:1fr}
+  .glance{grid-template-columns:repeat(2,minmax(0,1fr))}
+  section{padding:18px 14px;border-radius:20px}
+  .tl{flex-direction:column}
+  .seg{flex:none}
+  .career{grid-template-columns:1fr;gap:14px}
+  .career::before{display:none}
+  .node{display:grid;grid-template-columns:28px 1fr;column-gap:12px;text-align:left;align-items:center}
+  .node .dot{margin:0;grid-row:span 2}
+  .node input{text-align:left}
+  .qb{padding:0 14px 16px 14px}
+  .now{flex-wrap:wrap}
+  .now .acts{width:100%;justify-content:flex-start}
+  .flow .st+.st::before{display:none}
+  .hero h1{font-size:30px}
+}
+@media print{.side,.topdock,.rail{display:none}.app{display:block}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="章節導覽">
+    <div class="brand"><small>MENTOR 1:1</small><b>Eric 諮詢指南</b></div>
+    <nav id="snav" aria-label="章節"></nav>
+    <div class="sideblock" id="sprog"></div>
+  </aside>
+  <main id="main">
+    <header class="hero">
+      <span class="datepill" id="dp"></span>
+      <h1>與 <em>Eric</em> 的 1:1 諮詢</h1>
+      <p>40 分鐘的提問指南：先問 Must Ask，其餘視時間而定。</p>
+    </header>
+    <div class="topdock" id="dock">
+      <nav class="mnav" id="mnav" aria-label="章節"></nav>
+      <div class="now" id="now" aria-live="polite"></div>
+    </div>
+
+    <section id="overview"></section>
+    <section id="why"></section>
+    <section id="opening"></section>
+    <section id="qa"></section>
+    <section id="research"></section>
+    <section id="canvas"></section>
+    <section id="takeaways"></section>
+    <p class="foot" id="foot"></p>
+  </main>
+  <aside class="rail" aria-label="計時與時間軸">
+    <div class="rail-in">
+      <div class="rcard" id="rtimer"></div>
+      <div class="rpanel"><h3>會議時間軸</h3><div class="rs">40 MIN TIMELINE</div><div id="rline"></div></div>
+    </div>
+  </aside>
+</div>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="modal">
+    <h3 id="ovt">匯出會議筆記</h3>
+    <p>內容為 Markdown 純文字，可貼到 Notion、Google Docs 或 Email。</p>
+    <textarea id="ovta" readonly></textarea>
+    <div class="row" style="margin-top:12px;justify-content:flex-end">
+      <button class="btn" data-act="ov-close">關閉</button>
+      <button class="btn pri" data-act="ov-copy">複製全部</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Data ---------- */
+var CATS={A:"Career Fit",B:"Industry & Career Outlook",C:"Country Head Interview Advice",D:"Differentiation & WOW Factor"};
+var Q=[
+{id:1,cat:"A",pri:"must",core:"以我的背景，Lazada KAM 與 TikTok Brand Partnership，哪個更適合我？",
+ say:"Eric，我目前手上有兩個機會。一個是 Lazada Philippines 的 Senior Manager, KAM，我已經拿到 Offer；另一個是 TikTok Thailand 的 Brand Partnership Manager, Micro Series，我已經通過二面，一月中會進入 Country Head 和 HRBP 的最後面試。以我的背景來看，您覺得這兩條路線，哪一條更適合我？您會用什麼標準來判斷？",
+ bg:"Lazada：Senior Manager, KAM，已取得 Offer，正在處理 Work Visa，預計三月入職，服務中國品牌客戶，屬於 Marketplace Commercial。TikTok：Brand Partnership Manager, Micro Series，已通過二面，一月中 Country Head 及 HRBP Final Interview，內容涵蓋 Ads Sales、New Business Development、Content Monetization。",
+ fu:["如果是您，會用哪幾個標準來做這個選擇？","兩條路線在 3–5 年後，各自會通往什麼位置？","Offer 與最終面試的時程落差，您會怎麼看待？"],
+ take:"我希望得到：Eric 評估路線適配度的標準，以及他對這兩個機會的直接看法（記錄時請標明這是他的觀點）。"},
+{id:2,cat:"A",pri:"opt",core:"Eric 當初從 Amazon 管理職轉向 Video Ads，再加入 Netflix 的職涯決策邏輯是什麼？",
+ say:"我也想了解您自己的職涯選擇。您從 Amazon 的管理職轉到 Video Ads，後來又加入 Netflix，當時的判斷邏輯是什麼？在管理職和 IC 之間，您是怎麼取捨的？",
+ bg:"Eric 的路徑為 cacaFly → Amazon Ads → Video Ads → Netflix（詳見 Why Eric）。這題的目的是理解他的決策方式，用來對照我現在的兩個選項，不是要複製他的路徑。",
+ fu:["每次轉換時，最重要的判斷依據是什麼？","有沒有哪個決定，事後回頭看會做不同選擇？","管理職與 IC 的選擇上，您會給處境類似的人什麼視角？"],
+ take:"我希望得到：Eric 做職涯決定時使用的框架，以及他在管理職與 IC 之間的取捨邏輯。"},
+{id:3,cat:"B",pri:"must",core:"Marketplace Commercial 與 Digital Advertising，未來 3–5 年的發展性及職涯延伸性有何差異？",
+ say:"從您橫跨電商與廣告的經驗來看，Marketplace Commercial 和 Digital Advertising，未來三到五年的產業發展性有什麼不同？在職涯延伸性上，這兩條路各自會通往什麼樣的位置？",
+ bg:"這題對應我的兩個機會：Lazada KAM 屬於 Marketplace Commercial；TikTok Brand Partnership 偏 Ads Sales 與 Content Monetization。",
+ fu:["兩個領域中，哪些能力最容易跨界？","電商廣告商業化的趨勢，會讓這兩條路更靠近還是更分開？","哪一條路在職涯後段的選擇比較多？"],
+ take:"我希望得到：Eric 對兩個領域未來 3–5 年的判斷，並區分哪些是事實、哪些是他的個人觀點。",link:["research","看研究背景"]},
+{id:4,cat:"B",pri:"opt",core:"Netflix 為什麼發展廣告業務？中國出海客戶的商業機會及開發挑戰是什麼？",
+ say:"Netflix 為什麼在這個階段發展廣告業務？另外，中國出海品牌作為廣告客戶，您看到的商業機會是什麼？開發這類客戶的挑戰又在哪裡？",
+ bg:"我的兩個機會都和中國品牌客戶有關：Lazada 的客戶是中國品牌，TikTok 前兩輪提到部分中國潛在客戶還不知道 Micro Series 的廣告 Solution。",
+ fu:["中國出海品牌購買影音廣告，主要目的是什麼？","開發這類客戶時，決策鏈與溝通上最大的難點是什麼？","這些經驗是否可以類比到 TikTok Micro Series？"],
+ take:"我希望得到：Eric 對中國出海客戶投放影音廣告的實務觀察，以及開發這類客戶的關鍵難點。",link:["research","看研究背景"]},
+{id:5,cat:"B",pri:"opt",core:"Netflix Ads Sales 與 TikTok Micro Series Ads Sales，在客戶、商業模式、工作內容及職涯發展上有何差異？",
+ say:"Netflix 的 Ads Sales 和 TikTok Micro Series 的 Ads Sales，在客戶、商業模式、日常工作內容和職涯發展上，您覺得最大的差異是什麼？",
+ bg:"我手上對 Micro Series 的了解僅來自前兩輪面試與職缺描述，對 Netflix Ads Sales 的了解僅來自公開資料。這題用來驗證我研究中的假設。",
+ fu:["客戶面：兩邊的主要廣告主類型有什麼不同？","商業模式面：銷售週期與成功指標有什麼不同？","職涯面：兩個位置做幾年後，各自會通往哪裡？"],
+ take:"我希望得到：兩個 Ads Sales 位置在四個面向上的差異，以及哪些是我研究時看不到的。",link:["research","看比較表"]},
+{id:6,cat:"C",pri:"must",core:"Country Head 層級的 Final Interview 具體會評估什麼？相較前兩輪更重視什麼？",
+ say:"Eric，我想請教 Country Head 層級的最後面試。以您擔任 Hiring Manager 的經驗，這一輪具體會評估什麼？相較前兩輪，是否會更重視思考方式、商業判斷、決策邏輯、Trade-off、情境題，或是企業文化的契合度？",
+ bg:"一月中的最終面試由 Country Head 及 HRBP 進行。前兩輪已通過。",
+ fu:["Country Head 與 HRBP 在同一輪面試中，通常各自在看什麼？","前兩輪和最後一輪，評估重點最大的差別是什麼？","他們最在意的是能力、判斷，還是文化？"],
+ take:"我希望得到：Eric 對 Country Head 最終面試評估重點的判斷，以及與前兩輪的差異。"},
+{id:7,cat:"C",pri:"must",core:"如果沒有直接 Ads Sales 或 KAM 背景，應該展現哪些差異化能力及個人特色？",
+ say:"如果我沒有直接的 Ads Sales 或 KAM 背景，在 Country Head 面前，我應該展現哪些差異化能力和個人特色，才能讓他願意錄用我？您看過什麼樣的候選人是這樣被說服的？",
+ bg:"這題請 Eric 以 Hiring Manager 的角度回答，我想知道他實際看過什麼樣的說服方式，而不是一般性建議。",
+ fu:["Country Head 會把哪些特質視為加分，哪些視為風險？","您看過跨領域候選人成功的例子，共同點是什麼？"],
+ take:"我希望得到：Eric 作為 Hiring Manager 看重的差異化特質，以及他看過的實際案例（不含機密資訊）。"},
+{id:8,cat:"C",pri:"opt",core:"過去的專案應該如何呈現？是否應強調決策理由、取捨與重做的優化？",
+ say:"過去的專案在面試中應該怎麼呈現？除了執行與成果，是不是應該特別說明為什麼做這個決策、沒有選其他方案的原因、犧牲了什麼，以及重做一次會怎麼優化？",
+ bg:"我想確認：在 Country Head 層級，專案敘事的重點是否從「做了什麼」轉到「為什麼這樣判斷」。",
+ fu:["Country Head 會更想聽哪一類專案？","一個專案要講到多深才合適？","哪些說法反而會減分？"],
+ take:"我希望得到：Eric 認為合適的專案敘事結構，以及 Country Head 最容易追問的環節。"},
+{id:9,cat:"C",pri:"opt",core:"Country Head 最可能提出哪些情境題、文化題、商業 Case 或深度追問？",
+ say:"以您當 Hiring Manager 的經驗，Country Head 最可能問哪些情境題、文化題、商業 Case，或是深入追問？有哪些問題看起來簡單，其實是在測試判斷？",
+ bg:"這題請 Eric 描述題型與出題意圖，我會自己準備答案，不需要他給標準答案。",
+ fu:["哪一類題目最容易讓候選人失分？","追問通常會從哪裡切入？"],
+ take:"我希望得到：Eric 認為最可能出現的題型與背後意圖。"},
+{id:10,cat:"D",pri:"must",core:"是否應主動提出 Micro Series 新客戶開拓的初步想法？該準備到什麼深度？",
+ say:"針對 TikTok Micro Series 新客戶開拓，我有一些初步想法。我想請教，在最後面試中，我應該主動提出來嗎？如果提，準備到什麼深度才適合，既能展現商業思維，又不會因為缺乏廣告專業和內部資訊而顯得過度自信？",
+ bg:"完整背景見 Discussion Canvas。前兩輪得知 TikTok 希望開拓更多 Micro Series 新客戶，部分中國潛在客戶尚不知道相關廣告 Solution。",
+ fu:["主動提出和等對方問，您怎麼看？","概念框架、具體案例、數據分析，哪一種深度最合適？","如果您是面試官，會如何評價這樣的候選人？"],
+ take:"我希望得到：Eric 對是否主動提出、準備深度與表達分寸的建議。",link:["canvas","開啟 Discussion Canvas"]},
+{id:11,cat:"D",pri:"must",core:"最後反問 Country Head 時，什麼問題最能切中他的商業優先級並讓他印象深刻？",
+ say:"面試最後我可以反問 Country Head，什麼樣的問題最能切中他的商業優先級，並讓他對我留下深刻印象？有沒有哪類反問是應該避免的？",
+ bg:"這是整場對談的收尾題。如果時間不夠，至少問這一題。",
+ fu:["Country Head 通常最關心的商業優先級是什麼？","有哪些反問會顯得沒做功課或太制式？"],
+ take:"我希望得到：Eric 認為有效的反問方向，以及應避免的類型。"}
+];
+
+var PHASES=[
+ {m:4,n:"自我介紹與諮詢目的",qs:[],go:"opening"},
+ {m:7,n:"Career Fit",qs:[1,2]},
+ {m:9,n:"Industry & Career Outlook",qs:[3,4,5]},
+ {m:13,n:"Country Head Interview Advice",qs:[6,7,8,9]},
+ {m:7,n:"差異化面試策略及反問建議",qs:[10,11]}
+];
+
+var GOALS=[
+ {t:"哪條職涯路線更適合我的背景？",qs:[1,2]},
+ {t:"兩個產業、職位的發展性與職涯延伸性有何差異？",qs:[3,4,5]},
+ {t:"如何向 Eric 請教 TikTok Country Head Final Interview 的準備方向？",qs:[6,7,8,9,10,11]}
+];
+
+var CAREER=["cacaFly","Amazon Ads","Video Ads","Netflix"];
+var TOPICS=[
+ ["電商與廣告商業化","兩者"],["中國出海客戶","兩者"],["影音廣告","TikTok"],
+ ["新市場及新業務開拓","TikTok"],["管理職與 IC 的職涯選擇","兩者"],["Hiring Manager 與 Sales Leadership 經驗","面試"]
+];
+
+var TAKE=[
+ ["rec","Eric 推薦的職涯路線及原因"],["view","對電商與廣告產業的判斷"],["head","Country Head 最重視的能力"],
+ ["me","我應該凸顯的個人特色"],["qs","Eric 建議準備的面試題目"],["proj","過往專案應如何呈現"],
+ ["ms","Micro Series 商業想法應準備的深度"],["ask","最值得問 Country Head 的問題"],["next","下一步行動"]
+];
+
+var BN=["Market Awareness","Product Understanding","Trust","Advertising Economics","Operational Capability"];
+var ASKS=[
+ "這個切入點是否適合在 Country Head 面試中主動提出？",
+ "應該準備到概念框架、具體案例，還是數據分析的深度？",
+ "如何展現 Business Judgment，而不是只提出一般性的 GTM 建議？",
+ "如何避免在缺乏 Ads Sales 專業的情況下過度自信？",
+ "Eric 如果是面試官，會如何評價這樣的候選人？"
+];
+
+var OPEN_SUM="我目前有兩個機會：Lazada Philippines 的 Senior Manager, KAM（已有 Offer，預計三月入職），以及 TikTok Thailand 的 Brand Partnership Manager, Micro Series（一月中最終面試）。今天想請教您對路線選擇、產業發展，以及 Country Head 面試的看法。";
+var OPEN_FULL="Eric 您好，謝謝您今天撥出 40 分鐘。\n\n先用一句話介紹我自己：【在這裡補上你的一句話背景】。\n\n我目前有兩個機會。第一個是 Lazada Philippines 的 Senior Manager, KAM，我已經拿到 Offer，正在處理 Work Visa，預計三月入職，主要服務中國品牌客戶，屬於 Marketplace Commercial 的角色。第二個是 TikTok Thailand 的 Brand Partnership Manager, Micro Series，我已經通過二面，一月中會和 Country Head 及 HRBP 進行最後一輪面試，內容涵蓋 Ads Sales、New Business Development 和 Content Monetization。\n\n今天我不是想請您替我做決定，也不是來準備面試答案，而是想請教您在電商、廣告與影音產業的經驗和判斷。大致分成三個部分：第一，以我的背景，哪條路線比較適合；第二，這兩個產業和職位在發展性與延伸性上有什麼差異；第三，您身為 Hiring Manager，對 Country Head 層級最後面試的建議。\n\n我準備了十一個問題，如果時間有限，我會先從最重要的幾題開始，可以嗎？";
+
+/* ---------- State ---------- */
+var KEY="eric-1on1-guide-v1";
+var storageOK=true;
+var S={done:{},notes:{},prio:{},open:{},tk:{},why:{},opening:null,bn:{},cov:{},cnote:"",free:"",filter:{cat:"all",must:false,hide:false},elapsed:0,script:false};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p){S[k]=p[k];}}}catch(e){storageOK=false;}
+var saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(function(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageOK=false;renderFoot();}},250);}
+var skipIdx=0,timerOn=false,t0=0,tickH=null;
+
+/* ---------- Helpers ---------- */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function prio(q){return S.prio[q.id]||q.pri;}
+function qById(id){return Q.filter(function(q){return q.id===id;})[0];}
+var IC={
+ copy:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="1.8"/><path d="M10.5 5.5v-1.2A1.8 1.8 0 0 0 8.7 2.5H4.3a1.8 1.8 0 0 0-1.8 1.8v4.4a1.8 1.8 0 0 0 1.8 1.8h1.2"/></svg>',
+ check:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>',
+ chev:'<svg class="chev" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7l4.5 4.5L13.5 7"/></svg>',
+ play:'<svg viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>',
+ pause:'<svg viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg>',
+ skip:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3.5l5 4.5-5 4.5M11.5 3.5v9"/></svg>',
+ out:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v8M4.8 7.5L8 10.7l3.2-3.2M3 13h10"/></svg>'
+};
+var toastT=null;
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},1600);}
+function copyText(txt,msg){
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);toast(ok?(msg||"已複製"):"無法自動複製，請手動選取");}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast(msg||"已複製");},fb);return;}}catch(e){}
+  fb();
+}
+function fmt(ms){var s=Math.floor(ms/1000),m=Math.floor(s/60);s=s%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function elapsed(){return S.elapsed+(timerOn?Date.now()-t0:0);}
+function phaseAt(ms){var m=ms/60000,acc=0;for(var i=0;i<PHASES.length;i++){if(m<acc+PHASES[i].m)return {i:i,left:acc+PHASES[i].m-m,frac:(m-acc)/PHASES[i].m};acc+=PHASES[i].m;}return {i:PHASES.length,left:0,frac:1};}
+function counts(){var d=0,md=0,mt=0;Q.forEach(function(q){var m=prio(q)==="must";if(m)mt++;if(S.done[q.id]){d++;if(m)md++;}});return {d:d,md:md,mt:mt};}
+function nextQ(){
+  var rest=Q.filter(function(q){return !S.done[q.id];});
+  if(!rest.length)return null;
+  var m=rest.filter(function(q){return prio(q)==="must";});
+  var list=m.length?m:rest;
+  return list[skipIdx%list.length];
+}
+function qBtn(id){var q=qById(id);return '<button class="qlink'+(S.done[id]?' done':'')+'" data-act="goto" data-q="'+id+'" aria-label="前往 Q'+id+'">Q'+id+'</button>';}
+
+/* ---------- Render: nav ---------- */
+var SECS=[["overview","01","Meeting Overview"],["why","02","Why Eric?"],["opening","03","Opening"],["qa","04","Q&A","core"],["research","05","Research"],["canvas","06","Discussion Canvas"],["takeaways","07","Takeaways"]];
+function renderNav(){
+  $("#snav").innerHTML=SECS.map(function(s){return '<a href="#'+s[0]+'" data-sec="'+s[0]+'" class="'+(s[3]||"")+'"><i>'+s[1]+'</i>'+s[2]+'</a>';}).join("");
+  $("#mnav").innerHTML=SECS.map(function(s){return '<a href="#'+s[0]+'" data-sec="'+s[0]+'">'+s[2]+'</a>';}).join("");
+}
+
+/* ---------- Render: side + now ---------- */
+function renderSide(){
+  var c=counts(),pct=Math.round(c.d/Q.length*100);
+  $("#sprog").innerHTML='<h4>提問進度</h4><div class="prog-line"><span>已問</span><b>'+c.d+' / '+Q.length+'</b></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="prog-line" style="margin-top:8px;margin-bottom:0"><span>Must Ask</span><b>'+c.md+' / '+c.mt+'</b></div>';
+  var ms=elapsed(),ph=phaseAt(ms);
+  $("#rtimer").innerHTML='<h4>40 MIN TIMER</h4><div class="tm" data-tm>'+fmt(ms)+' <small>/ 40:00</small></div><div class="phase-now" data-ph>'+phaseText(ms,ph)+'</div><div class="row"><button class="btn sm pri" data-act="timer">'+(timerOn?IC.pause+'暫停':IC.play+(ms>0?'繼續':'開始'))+'</button>'+(ms>0&&!timerOn?'<button class="btn sm ghost" data-act="treset">重設</button>':'')+'</div>';
+}
+function phaseText(ms,ph){
+  if(ms===0&&!timerOn)return "尚未開始";
+  if(ph.i>=PHASES.length)return "已超過 40 分鐘";
+  return PHASES[ph.i].n+"・剩 "+Math.max(1,Math.ceil(ph.left))+" 分";
+}
+function renderNow(){
+  var n=nextQ(),c=counts(),ms=elapsed();
+  var mini='<div class="mini"><span>'+c.d+'/'+Q.length+'</span><span data-tm2>'+fmt(ms)+'</span><button class="btn sm ghost" data-act="timer" aria-label="'+(timerOn?'暫停計時':'開始計時')+'">'+(timerOn?IC.pause:IC.play)+'</button></div>';
+  if(!n){
+    $("#now").innerHTML='<div class="qn">✓</div><div class="nt"><div class="nl">提問完成</div><div class="nq">11 題都問完了，趁記憶還新，整理會後筆記。</div></div><div class="acts"><button class="btn pri" data-act="gosec" data-sec="takeaways">前往會後筆記</button></div>'+mini;
+    return;
+  }
+  var isMust=prio(n)==="must";
+  $("#now").innerHTML='<div class="qn">Q'+n.id+'</div><div class="nt"><div class="nl">下一題・'+(isMust?'Must Ask':'Optional')+'・'+CATS[n.cat]+'</div><div class="nq">'+esc(n.core)+'</div></div><div class="acts"><button class="btn pri" data-act="nowcopy">'+IC.copy+'複製提問</button><button class="btn" data-act="goto" data-q="'+n.id+'">展開</button><button class="btn" data-act="nowdone">'+IC.check+'已問</button><button class="btn ghost" data-act="skip" aria-label="換下一題">'+IC.skip+'</button></div>'+mini;
+}
+
+/* ---------- Render: overview ---------- */
+function renderOverview(){
+  var tot=0;
+  var goals=GOALS.map(function(g,i){return '<div class="card goal"><h3>'+g.t+'</h3><div class="qs">'+g.qs.map(qBtn).join("")+'</div></div>';}).join("");
+  var segs=PHASES.map(function(p,i){
+    return '<div class="seg" data-seg="'+i+'" style="--w:'+p.m+'"><div class="mn">'+p.m+' min</div><div class="nm">'+p.n+'</div><div class="qs">'+(p.qs.length?p.qs.map(qBtn).join(""):'<button class="qlink" data-act="gosec" data-sec="opening">開場稿</button>')+'</div><div class="fill"></div></div>';
+  }).join("");
+  var quick=Q.filter(function(q){return prio(q)==="must";}).map(function(q){
+    return '<button data-act="goto" data-q="'+q.id+'" class="'+(S.done[q.id]?'done':'')+'"><span class="n">Q'+q.id+'</span><span class="t">'+esc(q.core)+'</span></button>';
+  }).join("");
+  $("#overview").innerHTML='<div class="sh"><h2>Meeting Overview</h2><p>會議概覽</p></div>'+
+   '<div class="glance" id="glance"></div>'+
+   '<div class="grid3">'+goals+'</div>'+
+   '<h3 class="sub">時間分配</h3><div class="tl">'+segs+'</div>'+
+   '<h3 class="sub">Must Ask 快速入口</h3><div class="qa-quick">'+quick+'</div>'+
+   '<p class="note-s">哪些題目算 Must Ask 是預設建議，可在第 04 節點擊題目上的標籤自行切換。</p>';
+}
+
+/* ---------- Render: why ---------- */
+function renderWhy(){
+  var nodes=CAREER.map(function(n,i){return '<div class="node"><div class="dot">'+(i+1)+'</div><b>'+n+'</b><input type="text" data-why="'+i+'" placeholder="補充職稱／年份" value="'+esc(S.why[i]||"")+'" aria-label="'+n+' 補充資訊"></div>';}).join("");
+  var topics=TOPICS.map(function(t){
+    var cls=t[1]==="TikTok"?"tt":(t[1]==="兩者"?"lz":"");
+    var pills=t[1]==="兩者"?'<span class="pill lz">Lazada</span><span class="pill tt">TikTok</span>':(t[1]==="TikTok"?'<span class="pill tt">TikTok</span>':'<span class="pill">Final Interview</span>');
+    return '<div class="topic"><span>'+t[0]+'</span><span class="pills">'+pills+'</span></div>';
+  }).join("");
+  $("#why").innerHTML='<div class="sh"><h2>Why Eric?</h2><p>為什麼請教 Eric</p></div><div class="card"><div class="career">'+nodes+'</div><h3 class="sub" style="margin-top:6px">可請教的面向與兩個機會的關聯</h3><div class="topics">'+topics+'</div><p class="note-s">經歷順序與面向來自原始文件。職稱、年份與細節沒有收錄，可在上方欄位自行補充，不會新增未經確認的內容。</p></div>';
+}
+
+/* ---------- Render: opening ---------- */
+function renderOpening(){
+  var txt=S.opening==null?OPEN_FULL:S.opening;
+  $("#opening").innerHTML='<div class="sh"><h2>Opening & My Current Opportunities</h2><p>開場與我目前的機會</p></div>'+
+  '<div class="grid2">'+
+   '<div class="card opp"><h3>Lazada Philippines</h3><div class="role">Senior Manager, KAM</div><dl><dt>狀態</dt><dd><span class="badge ok">已取得 Offer</span></dd><dt>處理中</dt><dd>Work Visa</dd><dt>時程</dt><dd>預計三月入職</dd><dt>重心</dt><dd>中國品牌客戶、Marketplace Commercial</dd></dl></div>'+
+   '<div class="card opp"><h3>TikTok Thailand</h3><div class="role">Brand Partnership Manager, Micro Series</div><dl><dt>狀態</dt><dd><span class="badge go">已通過二面</span></dd><dt>下一步</dt><dd>一月中 Country Head 及 HRBP Final Interview</dd><dt>重心</dt><dd>Ads Sales、New Business Development、Content Monetization</dd></dl></div>'+
+  '</div>'+
+  '<div class="card script"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="font-size:14px;font-weight:600">Opening Script</h3><div class="row"><button class="btn sm" data-act="copyopen">'+IC.copy+'複製開場稿</button><button class="btn sm" data-act="togscript" aria-expanded="'+(!!S.script)+'">'+(S.script?'收合完整版':'展開完整版')+'</button></div></div>'+
+  (S.script?'<textarea data-opening aria-label="開場稿">'+esc(txt)+'</textarea><p class="note-s">可直接修改，內容自動保存在此瀏覽器。【】內為需要你補上的部分。</p>':'<p class="sum" style="margin-top:10px">'+OPEN_SUM+'</p>')+'</div>';
+}
+
+/* ---------- Render: QA ---------- */
+function visibleQ(){
+  return Q.filter(function(q){
+    if(S.filter.cat!=="all"&&q.cat!==S.filter.cat)return false;
+    if(S.filter.must&&prio(q)!=="must")return false;
+    if(S.filter.hide&&S.done[q.id])return false;
+    return true;
+  });
+}
+function cardHTML(q,nextId){
+  var open=!!S.open[q.id],done=!!S.done[q.id],p=prio(q),hasNote=!!(S.notes[q.id]&&S.notes[q.id].trim());
+  var link=q.link?'<button class="btn sm" data-act="gosec" data-sec="'+q.link[0]+'" style="margin-top:8px">'+q.link[1]+'</button>':'';
+  return '<article class="q'+(open?' open':'')+(done?' done':'')+(hasNote?' has-note':'')+(q.id===nextId?' is-next':'')+'" data-cat="'+q.cat+'" id="q'+q.id+'">'+
+   '<div class="qh" data-act="toggle" data-q="'+q.id+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
+    '<div class="qnum">Q'+q.id+'</div>'+
+    '<div class="qmain"><div class="qtags"><span class="cat">'+CATS[q.cat]+'</span><button class="prio '+(p==="must"?'must':'opt')+'" data-act="prio" data-q="'+q.id+'" title="點擊切換優先級">'+(p==="must"?'Must Ask':'Optional')+'</button><span class="hasnote" title="已有筆記"></span></div><div class="qcore">'+esc(q.core)+'</div></div>'+
+    '<div class="qside"><button class="chk" data-act="done" data-q="'+q.id+'" aria-label="標記 Q'+q.id+' 為已問" aria-pressed="'+done+'">'+IC.check+'</button>'+IC.chev+'</div>'+
+   '</div>'+
+   '<div class="qb">'+
+    '<div class="blk"><h4>可直接口述的提問 <button class="btn sm" data-act="copyq" data-q="'+q.id+'">'+IC.copy+'複製</button></h4><div class="say">'+esc(q.say)+'</div></div>'+
+    '<div class="blk"><h4>背景</h4><p style="font-size:14px;color:var(--ink2);line-height:1.7">'+esc(q.bg)+'</p>'+link+'</div>'+
+    '<div class="blk"><h4>延伸追問</h4><ul>'+q.fu.map(function(f){return '<li>'+esc(f)+'</li>';}).join("")+'</ul></div>'+
+    '<div class="blk"><h4>Expected Takeaway</h4><div class="take">'+esc(q.take)+'</div></div>'+
+    '<div class="blk"><h4>Notes｜Eric 的回答</h4><textarea data-note="'+q.id+'" placeholder="記錄 Eric 的回答…" aria-label="Q'+q.id+' 筆記">'+esc(S.notes[q.id]||"")+'</textarea></div>'+
+   '</div></article>';
+}
+function renderQA(){
+  var n=nextQ(),nid=n?n.id:null,list=visibleQ();
+  var cats=[["all","全部"]].concat(Object.keys(CATS).map(function(k){return [k,k+" "+CATS[k].split(" ")[0]];}));
+  var f='<div class="filters"><div class="seg-ctl" role="group" aria-label="主題">'+cats.map(function(c){return '<button data-act="fcat" data-v="'+c[0]+'" aria-pressed="'+(S.filter.cat===c[0])+'">'+c[1]+'</button>';}).join("")+'</div>'+
+   '<button class="btn" data-act="fmust" aria-pressed="'+S.filter.must+'">只看 Must Ask</button><button class="btn" data-act="fhide" aria-pressed="'+S.filter.hide+'">隱藏已問</button>'+
+   '<span style="flex:1"></span><button class="btn sm ghost" data-act="expall">全部展開</button><button class="btn sm ghost" data-act="colall">全部收合</button></div>';
+  $("#qa").innerHTML='<div class="sh"><h2>Mentor Consultation Q&A</h2><p>共 11 題・點擊題目展開，右側勾選表示已問</p></div>'+f+
+   '<div class="qlist" id="qlist">'+(list.length?list.map(function(q){return cardHTML(q,nid);}).join(""):'<div class="empty">目前的篩選條件下沒有題目。調整上方篩選即可顯示。</div>')+'</div>';
+}
+
+/* ---------- Render: research ---------- */
+function tg(k,t){return '<span class="tg '+k+'">'+t+'</span>';}
+function renderResearch(){
+  $("#research").innerHTML='<div class="sh"><h2>Supporting Research</h2><p>會前背景資料，預設收合</p></div>'+
+  '<div class="legend">'+tg("pub","公開資訊")+tg("kno","面試所得")+tg("ana","初步分析")+tg("ver","待向 Eric 驗證")+'</div>'+
+  '<details class="acc"><summary>Netflix Ads 的營利模式</summary><div class="acc-b">'+
+   '<div class="flow"><div class="st">低價含廣告方案</div><div class="st">擴大訂閱與觀看規模</div><div class="st">形成廣告版位</div><div class="st">廣告主購買版位</div><div class="st hl">廣告收入</div></div>'+
+   '<p>'+tg("pub","公開資訊")+' Netflix 在 2026 年 5 月 Upfront 表示，廣告方案月活躍觀眾超過 2.5 億；2025 年廣告營收約 15 億美元，2026 年目標為 30 億美元。美國的含廣告方案每月 8.99 美元（2026 年 3 月調價後）。</p>'+
+   '<p>'+tg("pub","公開資訊")+' 2027 年起廣告將延伸到垂直影片與 Podcast 版位；廣告形式已包含暫停廣告（Pause Ads）。</p>'+
+   '<p>'+tg("ver","待向 Eric 驗證")+' 實際計價方式、廣告主預算結構與銷售流程，公開資料看不到，可在 Q4、Q5 請教。</p>'+
+   '<div class="src"><a href="https://www.campaignasia.com/article/netflix-expands-ads-tier-to-15-new-markets-including-indonesia-philippines-and-thailand/4bfyr6sqdwzah1erav2aeek4mm" target="_blank" rel="noopener">Campaign Asia</a><a href="https://au.variety.com/2026/tv/global/netflix-claims-ad-tier-reaches-250-million-viewers-36559/" target="_blank" rel="noopener">Variety</a><a href="https://tomsguide.com/entertainment/netflix/netflix-plans-to-show-you-even-more-ads-soon-wasnt-streaming-supposed-to-save-us-from-cable-tv" target="_blank" rel="noopener">Tom’s Guide</a></div></div></details>'+
+  '<details class="acc"><summary>Netflix 廣告方案：為什麼在台灣沒看到廣告</summary><div class="acc-b">'+
+   '<div class="flow"><div class="st">含廣告方案只在特定市場開通</div><div class="st">目前 12 個市場</div><div class="st">2027 年再擴 15 個市場</div><div class="st hl">已公布名單未列台灣</div></div>'+
+   '<p>'+tg("pub","公開資訊")+' 2022 年上線時為 12 個市場：美國、加拿大、英國、法國、德國、義大利、西班牙、日本、韓國、澳洲、巴西、墨西哥；2026 年 5 月時仍為 12 個。</p>'+
+   '<p>'+tg("pub","公開資訊")+' 2027 年預計新增 15 個市場：奧地利、比利時、哥倫比亞、丹麥、印尼、愛爾蘭、荷蘭、紐西蘭、挪威、秘魯、菲律賓、波蘭、瑞典、瑞士、泰國。歐洲九國預計 2027 年 3 月 1 日起。</p>'+
+   '<p>'+tg("ana","初步分析")+' 泰國與菲律賓同時在擴張名單中，和我的兩個機會所在市場重疊；這是否影響兩邊的廣告機會，可作為 Q3、Q4 的補充提問。</p>'+
+   '<div class="src"><a href="https://www.advanced-television.com/2026/05/14/netflix-ad-tier-rolling-out-in-15-more-countries/" target="_blank" rel="noopener">Advanced Television</a><a href="https://www.philstar.com/entertainment/2026/05/14/2527943/netflix-philippines-offer-lower-subscription-plans-ads-2027/amp/" target="_blank" rel="noopener">Philstar</a><a href="https://www.ibc.org/ott-streaming/news/netflix-to-expand-ad-supported-plan-in-europe/22794" target="_blank" rel="noopener">IBC</a><a href="https://www.gsmarena.com/netflix_officially_launches_adsupported_tier_in_12_countries-news-56158.php" target="_blank" rel="noopener">GSMArena (2022)</a></div></div></details>'+
+  '<details class="acc"><summary>Netflix 的廣告客戶類型</summary><div class="acc-b"><p>'+tg("ver","待向 Eric 驗證")+' 這部分尚未整理出可靠的公開資料，不在此處推測。建議直接在 Q4、Q5 請 Eric 說明他實際接觸的客戶類型與產業分布。</p></div></details>'+
+  '<details class="acc"><summary>中國出海品牌購買 Netflix Ads 的商業目的</summary><div class="acc-b"><p>'+tg("ana","初步分析")+' 以下為待驗證的假設，不是結論：</p><div class="flow" style="flex-direction:column"><div class="st">假設 1：在目標海外市場建立品牌認知，而不只是促銷轉換</div><div class="st">假設 2：接觸高品質內容環境下的海外觀眾</div><div class="st">假設 3：與電商平台或社群廣告形成不同階段的組合</div></div><p>'+tg("ver","待向 Eric 驗證")+' 這三點是否符合實際，請在 Q4 請 Eric 修正。</p></div></details>'+
+  '<details class="acc"><summary>Netflix Ads vs. TikTok Micro Series 商業模式比較</summary><div class="acc-b"><div class="mx-wrap"><table class="mx"><thead><tr><th></th><th>Netflix Ads</th><th>TikTok Micro Series</th></tr></thead><tbody>'+
+   '<tr><td>客戶</td><td>'+tg("ver","待驗證")+'<br>廣告主類型與產業分布</td><td>'+tg("kno","面試所得")+'<br>TikTok 希望開拓更多 Micro Series 新客戶；部分中國潛在客戶尚不知道相關廣告 Solution</td></tr>'+
+   '<tr><td>商業模式</td><td>'+tg("pub","公開資訊")+'<br>以含廣告訂閱方案累積觀眾，販售廣告版位</td><td>'+tg("ver","待驗證")+'<br>廣告服務與垂直產業仍在發展</td></tr>'+
+   '<tr><td>工作內容</td><td>'+tg("ver","待驗證")+'</td><td>'+tg("kno","面試所得")+'<br>Ads Sales、New Business Development、Content Monetization</td></tr>'+
+   '<tr><td>職涯發展</td><td>'+tg("ver","待驗證")+'</td><td>'+tg("ver","待驗證")+'</td></tr>'+
+  '</tbody></table></div><p class="note-s">標示「待驗證」的格子，就是 Q5 想請 Eric 補上的部分。</p></div></details>'+
+  '<details class="acc"><summary>Lazada KAM vs. TikTok Brand Partnership 初步職涯比較</summary><div class="acc-b"><div class="mx-wrap"><table class="mx"><thead><tr><th></th><th>Lazada Philippines</th><th>TikTok Thailand</th></tr></thead><tbody>'+
+   '<tr><td>職位</td><td>Senior Manager, KAM</td><td>Brand Partnership Manager, Micro Series</td></tr>'+
+   '<tr><td>目前狀態</td><td>已取得 Offer，處理 Work Visa</td><td>已通過二面</td></tr>'+
+   '<tr><td>時程</td><td>預計三月入職</td><td>一月中 Country Head 及 HRBP Final</td></tr>'+
+   '<tr><td>工作重心</td><td>中國品牌客戶、Marketplace Commercial</td><td>Ads Sales、New Business Development、Content Monetization</td></tr>'+
+   '<tr><td>職涯延伸性</td><td>'+tg("ver","待向 Eric 驗證")+'</td><td>'+tg("ver","待向 Eric 驗證")+'</td></tr>'+
+  '</tbody></table></div><p class="note-s">上方為我已知的資訊。職涯延伸性不做預設判斷，留給 Q1、Q3 的討論。</p></div></details>';
+}
+
+/* ---------- Render: canvas ---------- */
+function renderCanvas(){
+  var bn=BN.map(function(b){return '<button data-act="bn" data-v="'+esc(b)+'" aria-pressed="'+!!S.bn[b]+'">'+b+'</button>';}).join("");
+  var asks=ASKS.map(function(a,i){var c=!!S.cov[i];return '<li class="ask'+(c?' cov':'')+'"><button class="chk" data-act="cov" data-v="'+i+'" aria-pressed="'+c+'" aria-label="標記已討論">'+IC.check+'</button><span>'+a+'</span></li>';}).join("");
+  $("#canvas").innerHTML='<div class="sh"><h2>Discussion Canvas</h2><p>Micro Series 新客戶開拓：一個想請 Eric 討論的具體案例</p></div>'+
+  '<div class="canvas">'+
+   '<div class="col"><h3>前兩輪面試取得的資訊</h3><div class="card"><ul class="facts"><li>TikTok 希望開拓更多 Micro Series 新客戶</li><li>相關垂直產業及廣告服務仍在發展</li><li>部分中國潛在客戶尚不知道 TikTok 有相關廣告 Solution</li></ul></div></div>'+
+   '<div class="col"><h3>我的初步思考</h3><div class="card"><p style="font-size:14.5px;font-weight:500">Market Awareness 是否是真正的成長瓶頸？</p><p style="font-size:13.5px;color:var(--muted);margin-top:6px">是否也涉及以下面向？討論時請 Eric 點出關鍵的，點選標記。</p><div class="bn">'+bn+'</div><p style="font-size:14px;color:var(--ink2)">過去中國賣家業務、客戶分層及市場教育經驗，是否能應用到這個新興業務？</p></div></div>'+
+   '<div class="col"><h3>我想請 Eric 指導</h3><div class="card"><ul>'+asks+'</ul></div></div>'+
+  '</div>'+
+  '<div class="cn card"><h3 style="font-size:14px;font-weight:600;margin-bottom:8px">Eric 的回饋</h3><textarea data-cnote placeholder="記錄 Eric 對這個切入點的看法…" aria-label="Discussion Canvas 筆記">'+esc(S.cnote||"")+'</textarea><p class="note-s">此區只作為討論背景，不是完整提案。</p></div>';
+}
+
+/* ---------- Render: takeaways ---------- */
+function renderTakeaways(){
+  $("#takeaways").innerHTML='<div class="sh"><h2>Meeting Takeaways</h2><p>會後筆記，內容自動保存在此瀏覽器</p></div>'+
+  '<div class="tkbar"><button class="btn pri" data-act="export">'+IC.out+'匯出會議筆記</button><button class="btn" data-act="clear" id="clr">清除所有筆記與勾選</button></div>'+
+  '<div class="tk">'+TAKE.map(function(t){return '<div class="card"><h3>'+t[1]+'</h3><textarea data-tk="'+t[0]+'" aria-label="'+t[1]+'" placeholder="寫下 Eric 的觀點，與我自己的判斷分開記">'+esc(S.tk[t[0]]||"")+'</textarea></div>';}).join("")+'</div>';
+}
+function renderFoot(){$("#foot").textContent=storageOK?"勾選狀態與筆記只保存在此瀏覽器，換裝置不會同步。要帶走內容，請使用「匯出會議筆記」。":"此環境無法保存到瀏覽器，請在對談結束前使用「匯出會議筆記」複製內容。";}
+
+/* ---------- Export ---------- */
+function buildMD(){
+  var c=counts(),L=[];
+  L.push("# Eric 1:1 職涯諮詢筆記","","已問 "+c.d+" / "+Q.length+" 題・Must Ask "+c.md+" / "+c.mt,"","## Q&A");
+  Q.forEach(function(q){
+    L.push("","### "+(S.done[q.id]?"[x]":"[ ]")+" Q"+q.id+"｜"+CATS[q.cat]+"｜"+(prio(q)==="must"?"Must Ask":"Optional"),q.core);
+    var n=(S.notes[q.id]||"").trim();L.push(n?"\n"+n:"\n（尚無筆記）");
+  });
+  L.push("","## Discussion Canvas");
+  var bn=BN.filter(function(b){return S.bn[b];});
+  L.push("Eric 點出的關鍵面向："+(bn.length?bn.join("、"):"（未標記）"));
+  ASKS.forEach(function(a,i){L.push("- "+(S.cov[i]?"[x] ":"[ ] ")+a);});
+  L.push("","Eric 的回饋："+((S.cnote||"").trim()||"（尚無筆記）"));
+  L.push("","## Meeting Takeaways");
+  TAKE.forEach(function(t){L.push("","### "+t[1],(S.tk[t[0]]||"").trim()||"（尚無筆記）");});
+  return L.join("\n");
+}
+
+/* ---------- Mutations ---------- */
+function updateTiles(){
+  var g=$("#glance");if(!g)return;var c=counts(),n=nextQ();
+  g.innerHTML='<div class="tile t1"><div class="l">諮詢對象</div><div class="n">Eric</div><div class="s">1:1 Mentor Consultation</div></div>'+
+   '<div class="tile t2"><div class="l">諮詢時間</div><div class="n">40 分鐘</div><div class="s">分成 5 個階段</div></div>'+
+   '<div class="tile t3"><div class="l">已問題數</div><div class="n">'+c.d+' / '+Q.length+'</div><div class="s">'+(n?'下一題 Q'+n.id:'全部完成')+'</div></div>'+
+   '<div class="tile t4"><div class="l">MUST ASK</div><div class="n">'+c.md+' / '+c.mt+'</div><div class="s">優先提問</div></div>';
+}
+function renderRail(){
+  var acc=0;
+  $("#rline").innerHTML=PHASES.map(function(p,i){
+    var st=acc;acc+=p.m;
+    var chips=p.qs.length?p.qs.map(qBtn).join(""):'<button class="qlink" data-act="gosec" data-sec="opening">開場稿</button>';
+    return '<div class="rrow" data-rr="'+i+'"><div class="mk"><span data-mkt>00:00</span></div><div class="rt">'+st+':00</div><div class="rbox"><b>'+p.n+'</b><div class="qs">'+chips+'</div></div></div>';
+  }).join("");
+}
+function refreshStatus(){renderSide();renderNow();renderOverviewQuick();updateTiles();renderRail();tick();}
+function renderOverviewQuick(){
+  $$("#overview .qlink[data-q]").forEach(function(b){b.classList.toggle("done",!!S.done[b.getAttribute("data-q")]);});
+  var box=$("#overview .qa-quick");if(!box)return;
+  $$("button",box).forEach(function(b){var id=+b.getAttribute("data-q");b.classList.toggle("done",!!S.done[id]);});
+}
+function setDone(id,v){
+  S.done[id]=v?true:false;if(!v)delete S.done[id];
+  skipIdx=0;save();
+  var hide=S.filter.hide;
+  if(hide){renderQA();}else{var n=nextQ();$$("#qlist .q").forEach(function(el){var qid=+el.id.slice(1);el.classList.toggle("done",!!S.done[qid]);el.classList.toggle("is-next",!!n&&n.id===qid);var chk=$(".chk",el);if(chk)chk.setAttribute("aria-pressed",!!S.done[qid]);});}
+  refreshStatus();
+}
+function openQ(id,scroll){
+  S.open[id]=true;save();
+  var el=$("#q"+id);
+  if(!el){S.filter={cat:"all",must:false,hide:false};renderQA();el=$("#q"+id);}
+  if(el){el.classList.add("open");var h=$(".qh",el);if(h)h.setAttribute("aria-expanded","true");if(scroll)el.scrollIntoView({block:"start"});}
+}
+function tick(){
+  var ms=elapsed(),ph=phaseAt(ms);
+  $$("[data-tm]").forEach(function(e){e.innerHTML=fmt(ms)+' <small>/ 40:00</small>';});
+  $$("[data-tm2]").forEach(function(e){e.textContent=fmt(ms);});
+  $$("[data-ph]").forEach(function(e){e.textContent=phaseText(ms,ph);});
+  $$(".rrow").forEach(function(r){var i=+r.getAttribute("data-rr");var on=(ms>0)&&ph.i===i;r.classList.toggle("now",on);r.classList.toggle("past",(ms>0)&&ph.i>i);var m=$("[data-mkt]",r);if(m)m.textContent=fmt(ms);});
+  $$(".seg").forEach(function(s){var i=+s.getAttribute("data-seg");var on=(ms>0)&&ph.i===i;s.classList.toggle("on",on);s.classList.toggle("past",(ms>0)&&ph.i>i);var f=$(".fill",s);if(f)f.style.width=on?Math.round(ph.frac*100)+"%":(ms>0&&ph.i>i?"100%":"0");});
+}
+function toggleTimer(){
+  if(timerOn){S.elapsed+=Date.now()-t0;timerOn=false;clearInterval(tickH);save();}
+  else{timerOn=true;t0=Date.now();tickH=setInterval(tick,1000);}
+  renderSide();renderNow();tick();
+}
+
+/* ---------- Events ---------- */
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-act]");
+  if(!el){return;}
+  var act=el.getAttribute("data-act"),id=+el.getAttribute("data-q");
+  if(act==="toggle"){
+    if(e.target.closest("[data-act='prio'],[data-act='done']"))return;
+    var card=el.closest(".q");var open=!card.classList.contains("open");card.classList.toggle("open",open);el.setAttribute("aria-expanded",open);S.open[id]=open;save();return;
+  }
+  if(act==="done"){e.stopPropagation();setDone(id,!S.done[id]);return;}
+  if(act==="prio"){e.stopPropagation();var q=qById(id);S.prio[id]=prio(q)==="must"?"opt":"must";save();renderQA();renderOverview();refreshStatus();tick();return;}
+  if(act==="copyq"){copyText(qById(id).say,"已複製 Q"+id+" 提問");return;}
+  if(act==="goto"){openQ(id,true);return;}
+  if(act==="gosec"){var t=document.getElementById(el.getAttribute("data-sec"));if(t)t.scrollIntoView({block:"start"});return;}
+  if(act==="nowcopy"){var n=nextQ();if(n)copyText(n.say,"已複製 Q"+n.id+" 提問");return;}
+  if(act==="nowdone"){var n2=nextQ();if(n2)setDone(n2.id,true);return;}
+  if(act==="skip"){skipIdx++;renderNow();renderQA();return;}
+  if(act==="fcat"){S.filter.cat=el.getAttribute("data-v");save();renderQA();return;}
+  if(act==="fmust"){S.filter.must=!S.filter.must;save();renderQA();return;}
+  if(act==="fhide"){S.filter.hide=!S.filter.hide;save();renderQA();return;}
+  if(act==="expall"){visibleQ().forEach(function(q){S.open[q.id]=true;});save();renderQA();return;}
+  if(act==="colall"){S.open={};save();renderQA();return;}
+  if(act==="timer"){toggleTimer();return;}
+  if(act==="treset"){S.elapsed=0;timerOn=false;clearInterval(tickH);save();renderSide();renderNow();tick();return;}
+  if(act==="togscript"){S.script=!S.script;save();renderOpening();return;}
+  if(act==="copyopen"){copyText(S.opening==null?OPEN_FULL:S.opening,"已複製開場稿");return;}
+  if(act==="bn"){var v=el.getAttribute("data-v");S.bn[v]=!S.bn[v];if(!S.bn[v])delete S.bn[v];save();el.setAttribute("aria-pressed",!!S.bn[v]);return;}
+  if(act==="cov"){var i=+el.getAttribute("data-v");S.cov[i]=!S.cov[i];if(!S.cov[i])delete S.cov[i];save();renderCanvas();return;}
+  if(act==="export"){$("#ovta").value=buildMD();$("#ov").classList.add("show");$("#ovta").focus();$("#ovta").select();return;}
+  if(act==="ov-close"){$("#ov").classList.remove("show");return;}
+  if(act==="ov-copy"){var ta=$("#ovta");ta.focus();ta.select();copyText(ta.value,"已複製會議筆記");return;}
+  if(act==="clear"){
+    if(el.getAttribute("data-armed")){S.done={};S.notes={};S.tk={};S.why={};S.opening=null;S.bn={};S.cov={};S.cnote="";S.open={};S.elapsed=0;timerOn=false;clearInterval(tickH);skipIdx=0;save();renderAll();toast("已清除");}
+    else{el.setAttribute("data-armed","1");el.textContent="再按一次確認清除";setTimeout(function(){var b=$("#clr");if(b){b.removeAttribute("data-armed");b.textContent="清除所有筆記與勾選";}},3000);}
+    return;
+  }
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape")$("#ov").classList.remove("show");
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("qh")){e.preventDefault();e.target.click();}
+});
+$("#ov").addEventListener("click",function(e){if(e.target===this)this.classList.remove("show");});
+document.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.hasAttribute("data-note")){var id=t.getAttribute("data-note");S.notes[id]=t.value;var card=t.closest(".q");if(card)card.classList.toggle("has-note",!!t.value.trim());}
+  else if(t.hasAttribute("data-tk")){S.tk[t.getAttribute("data-tk")]=t.value;}
+  else if(t.hasAttribute("data-why")){S.why[t.getAttribute("data-why")]=t.value;}
+  else if(t.hasAttribute("data-opening")){S.opening=t.value;}
+  else if(t.hasAttribute("data-cnote")){S.cnote=t.value;}
+  else return;
+  save();
+});
+
+/* ---------- Init ---------- */
+function setDock(){var d=$("#dock");if(d)document.documentElement.style.setProperty("--dock",d.offsetHeight+"px");}
+function renderHero(){var d=new Date();try{$('#dp').textContent=d.toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});}catch(e){$('#dp').textContent=d.toDateString();}}
+function renderAll(){renderHero();renderNav();renderOverview();renderWhy();renderOpening();renderQA();renderResearch();renderCanvas();renderTakeaways();renderFoot();refreshStatus();tick();setDock();observe();}
+var io=null;
+function observe(){
+  if(!("IntersectionObserver" in window))return;
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var id=en.target.id;$$("[data-sec]").forEach(function(a){if(a.tagName==="A")a.classList.toggle("on",a.getAttribute("data-sec")===id);});}});},{rootMargin:"-25% 0px -65% 0px"});
+  SECS.forEach(function(s){var el=document.getElementById(s[0]);if(el)io.observe(el);});
+}
+window.addEventListener("resize",setDock);
+renderAll();
+if(window.ResizeObserver){new ResizeObserver(setDock).observe($("#dock"));}
+})();
+</script>
+</body>
+</html>
